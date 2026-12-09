@@ -13,6 +13,9 @@ export default function Home() {
             <Link href="/registar" className="primary">Criar conta <span aria-hidden="true">→</span></Link>
             <Link href="/entrar" className="secondary">Entrar</Link>
             <Link href="/rede" className="secondary">Explorar a rede</Link>
+            {process.env.SDS_SCIENCE_NEWS_ENABLED === "true" && (
+              <Link href="/noticias-ciencia" prefetch={false} className="secondary">Notícias de Ciência</Link>
+            )}
           </div>
         </div>
         <AcademicAtlas />
