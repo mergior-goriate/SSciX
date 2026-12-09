@@ -97,3 +97,7 @@ Consulte [o guia de administração](docs/administracao.md) para configurar o pr
 - O guia público de revisão de literatura tem uma posição reservada para o AdSense. Após aprovação e configuração do consentimento aplicável, defina `SSCIX_ADSENSE_ENABLED=1`, `SSCIX_ADSENSE_PUBLISHER` e `SSCIX_ADSENSE_GUIDE_SLOT` no frontend. O endpoint `/ads.txt` usa o mesmo identificador.
 - No blogue, configure também `SSCIX_ADSENSE_BLOG_SLOT` para o bloco de anúncios. Em Administração → Gestão dos blogues, a equipa activa a publicidade por artigo público revisto.
 - Para disponibilizar uma oferta de afiliado, defina `SSCIX_AFFILIATE_URL` e combine com o parceiro o envio do identificador `sscix_ref` e dos estados `confirmed` e `refunded` para `PUT /api/v1/commercial/conversion/{id}`. O parceiro usa a credencial `SSCIX_AFFILIATE_CALLBACK_TOKEN` no cabeçalho de autorização. Os pedidos de piloto institucional e os estados de conversão aparecem em **Administração → Gestão comercial**.
+
+### Notícias de Ciência do Sussurros do Saber
+
+Após activar a API pública no portal, defina `SDS_SCIENCE_NEWS_ENABLED=true` no serviço web SSciX e publique a configuração. A página `/noticias-ciencia` consulta as cinco notícias mais recentes em português no servidor, sem partilhar cookies e sem cache. Para suspender a integração, retire a variável. A indisponibilidade do portal é apresentada separadamente de uma lista vazia.
