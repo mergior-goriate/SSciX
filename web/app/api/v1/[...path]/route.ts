@@ -1,3 +1,5 @@
+import { createHmac } from "node:crypto";
+import { isIP } from "node:net";
 import type { NextRequest } from "next/server";
 
 const MAX_BODY = 16384;
@@ -14,6 +16,15 @@ async function proxy(request: NextRequest, context: { params: Promise<{ path: st
   for (const name of ["cookie", "origin", "content-type", "authorization"]) {
     const value = request.headers.get(name);
     if (value) headers.set(name, value);
+  }
+  const ingressHeader = process.env.SSCIX_INGRESS_IP_HEADER;
+  const secret = process.env.SSCIX_PROXY_SECRET;
+  const address = ingressHeader ? request.headers.get(ingressHeader)?.trim() : undefined;
+  if (secret && Buffer.byteLength(secret) >= 32 && address && !address.includes("%") && isIP(address)) {
+    const timestamp = Math.floor(Date.now() / 1000);
+    const signature = createHmac("sha256", secret).update(`${timestamp}.${address}`).digest("hex");
+    headers.set("x-sscix-client-ip", address);
+    headers.set("x-sscix-proxy-proof", `${timestamp}.${signature}`);
   }
   let body: Uint8Array<ArrayBuffer> | undefined;
   if (request.body) {

@@ -1,6 +1,6 @@
 # SSciX · Scientific Social Connection
 
-A SSciX é a rede académica do ecossistema Sussurros do Saber. A versão **0.1.0** inclui contas por email e um primeiro perfil académico persistente, com interface em português de Moçambique.
+A SSciX é a rede académica do ecossistema Sussurros do Saber. A rede reúne perfis académicos, feed, comunidades, debates, mensagens privadas, oportunidades, blogues e administração, com interface em português de Moçambique. A versão técnica indicada nos manifestos é **0.1.0**.
 
 ## Publicar no Render
 
@@ -62,7 +62,7 @@ O frontend encaminha a API para `http://127.0.0.1:8000` por defeito. Configure `
 
 ## Testes
 
-Use uma base PostgreSQL dedicada e vazia para os testes da API. A suite aplica a migração inicial e testa o ciclo da conta, a privacidade do perfil e a validação de pedidos. A entrega de email é substituída por uma caixa de teste apenas nestes testes.
+Use uma base PostgreSQL dedicada e vazia para os testes da API. A suite aplica todas as migrações até à revisão actual e testa o ciclo da conta, a privacidade do perfil e a validação de pedidos. A entrega de email é substituída por uma caixa de teste apenas nestes testes.
 
 ```sh
 cd api
@@ -101,3 +101,8 @@ Consulte [o guia de administração](docs/administracao.md) para configurar o pr
 ### Notícias de Ciência do Sussurros do Saber
 
 Após activar a API pública no portal, defina `SDS_SCIENCE_NEWS_ENABLED=true` no serviço web SSciX e publique a configuração. A página `/noticias-ciencia` consulta as cinco notícias mais recentes em português no servidor, sem partilhar cookies e sem cache. Para suspender a integração, retire a variável. A indisponibilidade do portal é apresentada separadamente de uma lista vazia.
+
+## Segurança e auditoria técnica
+
+- [Configuração do proxy, cabeçalhos e reversão](docs/seguranca.md)
+- [Auditoria e plano de evolução](docs/auditoria-tecnica.md)

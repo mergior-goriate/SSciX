@@ -1,8 +1,10 @@
 import hashlib
+import hmac
 import os
 import secrets
 import time
 from datetime import datetime, timedelta, timezone
+from ipaddress import IPv6Address, ip_address
 
 from argon2 import PasswordHasher
 from argon2.exceptions import VerifyMismatchError
@@ -16,6 +18,7 @@ from .models import RateLimit
 APP_ORIGIN = os.getenv("APP_ORIGIN", "http://localhost:3000").rstrip("/")
 SECURE_COOKIES = APP_ORIGIN.startswith("https://")
 COOKIE = "__Host-sscix" if SECURE_COOKIES else "sscix_local"
+PROXY_SECRET = os.getenv("SSCIX_PROXY_SECRET", "").encode()
 SESSION_SECONDS = 7 * 24 * 3600
 PASSWORDS = PasswordHasher(time_cost=2, memory_cost=19456, parallelism=1)
 DUMMY_HASH = PASSWORDS.hash(secrets.token_urlsafe(32))
@@ -58,9 +61,32 @@ def require_origin(request: Request):
         raise HTTPException(403, "Origem do pedido inválida.")
 
 
+def client_ip(request: Request) -> str:
+    peer = request.client.host if request.client else "unknown"
+    address = request.headers.get("x-sscix-client-ip", "")
+    proof = request.headers.get("x-sscix-proxy-proof", "")
+    if len(PROXY_SECRET) < 32 or not address or len(address) > 45 or "%" in address:
+        return peer
+    timestamp, _, signature = proof.partition(".")
+    if len(timestamp) != 10 or not timestamp.isascii() or not timestamp.isdecimal():
+        return peer
+    if abs(time.time() - int(timestamp)) > 60 or len(signature) != 64 or not signature.isascii():
+        return peer
+    expected = hmac.digest(PROXY_SECRET, f"{timestamp}.{address}".encode(), "sha256").hex()
+    if not hmac.compare_digest(expected, signature):
+        return peer
+    try:
+        parsed = ip_address(address)
+    except ValueError:
+        return peer
+    if isinstance(parsed, IPv6Address) and parsed.ipv4_mapped:
+        return str(parsed.ipv4_mapped)
+    return str(parsed)
+
+
 def limit(request: Request, action: str, maximum: int, subject: str = ""):
     window = int(time.time()) // 600
-    key = digest(f"{action}:{subject or (request.client.host if request.client else 'unknown')}")
+    key = digest(f"{action}:{subject or client_ip(request)}")
     statement = insert(RateLimit).values(key=key, window=window, attempts=1)
     statement = statement.on_conflict_do_update(
         index_elements=[RateLimit.key, RateLimit.window],
