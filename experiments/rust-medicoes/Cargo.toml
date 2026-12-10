@@ -1,0 +1,9 @@
+[package]
+name = "sscix-medicoes"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "sscix-medicoes"
+path = "main.rs"
