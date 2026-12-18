@@ -4,7 +4,8 @@ from collections.abc import Iterable
 from uuid import UUID
 
 from fastapi import APIRouter, HTTPException, Query, Request
-from sqlalchemy import or_, select
+from sqlalchemy import cast, or_, select
+from sqlalchemy.dialects.postgresql import JSONB
 
 from .auth import DB, Member
 from .models import Follow, Profile, User
@@ -95,6 +96,7 @@ def recommendations(
         candidate_filters.extend([
             Profile.specialization.ilike(f"%{token}%"),
             Profile.interests.ilike(f"%{token}%"),
+            cast(Profile.keywords, JSONB).has_key(token),
         ])
     query = (
         select(Profile)
