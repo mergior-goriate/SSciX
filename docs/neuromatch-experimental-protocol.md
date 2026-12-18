@@ -118,3 +118,18 @@ Guardar os rankings gerados num artefacto separado, identificado pelo método, v
 Não existem ainda resultados experimentais nem um conjunto de dados anotado. Este documento estabelece o protocolo para reduzir enviesamento, fuga entre conjuntos e utilização não autorizada de dados. O próximo passo é aprovar o fluxo de consentimento e preparar um conjunto sintético de teste técnico; a avaliação com perfis reais depende de autorização e governação de dados adequadas.
 
 Uma pontuação de similaridade, mesmo quando validada contra juízos humanos, continua a ser uma medida de ordenação para descoberta. Não deve ser apresentada aos utilizadores como probabilidade de colaboração ou como juízo sobre o valor de um investigador.
+
+## 11. Ensaio técnico com dados sintéticos
+
+O repositório inclui `api/tests/fixtures/neuromatch_synthetic_profiles.json` e o teste `api/tests/test_neuromatch_synthetic_benchmark.py`. O conjunto contém exemplos fictícios em português e inglês, incluindo consultas cruzadas entre línguas. Os vectores são pequenos vectores didácticos definidos manualmente; **não** foram gerados pelo modelo multilingue e não podem ser usados para afirmar que o modelo funciona ou que melhora recomendações reais.
+
+O teste executa os três caminhos de pontuação — pesos lexicais da implementação actual, similaridade do cosseno e combinação híbrida — e entrega as ordenações a `compare_methods`. Serve para verificar o encadeamento técnico, a comparabilidade das consultas e o comportamento esperado num exemplo controlado. Não substitui a recolha de avaliações humanas, a medição de latência/RAM nem a experiência com embeddings reais.
+
+Para executar localmente a partir de `api/`:
+
+```bash
+pytest -q tests/test_neuromatch_method_comparison.py tests/test_neuromatch_synthetic_benchmark.py
+```
+
+O resultado deste ensaio deve ser descrito como teste sintético de integração, nunca como benchmark científico ou validação de qualidade.
+
