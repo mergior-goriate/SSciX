@@ -1,14 +1,13 @@
 import re
 import unicodedata
 from collections.abc import Iterable
-from uuid import UUID
 
 from fastapi import APIRouter, HTTPException, Query, Request
-from sqlalchemy import cast, or_, select
+from sqlalchemy import String, cast, or_, select
 from sqlalchemy.dialects.postgresql import JSONB
 
 from .auth import DB, Member
-from .models import Follow, Profile, User
+from .models import Profile, User
 from .security import limit
 
 router = APIRouter(prefix="/intelligence/neuromatch", tags=["SSciX Intelligence"])
@@ -18,7 +17,7 @@ def _tokens(values: Iterable[str]) -> set[str]:
     text = " ".join(value for value in values if isinstance(value, str))
     normalized = unicodedata.normalize("NFKD", text.casefold())
     normalized = "".join(char for char in normalized if not unicodedata.combining(char))
-    return set(re.findall(r"[^\\W_]{2,}", normalized, flags=re.UNICODE))
+    return set(re.findall(r"[^\W_]{2,}", normalized, flags=re.UNICODE))
 
 
 def _jaccard(left: set[str], right: set[str]) -> float:
@@ -97,6 +96,7 @@ def recommendations(
             Profile.specialization.ilike(f"%{token}%"),
             Profile.interests.ilike(f"%{token}%"),
             cast(Profile.keywords, JSONB).has_key(token),
+            cast(Profile.keywords, String).ilike(f"%{token}%"),
         ])
     query = (
         select(Profile)
