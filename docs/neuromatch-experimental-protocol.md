@@ -69,7 +69,7 @@ Métricas principais:
 - MRR;
 - nDCG@10.
 
-Usar `evaluate_rankings` para as métricas actualmente suportadas. A implementação calcula médias macro e relevância binária. Não comparar resultados obtidos com diferentes universos de candidatos ou diferentes regras de elegibilidade.
+Usar `compare_methods` para executar a comparação: a função exige os mesmos identificadores de consulta, a mesma ordem e os mesmos juízos de relevância em todos os métodos, reduzindo o risco de comparar conjuntos diferentes. A função delega as métricas a `evaluate_rankings`. A implementação calcula médias macro e relevância binária. Não comparar resultados obtidos com diferentes universos de candidatos ou diferentes regras de elegibilidade.
 
 Reportar métricas globais e por estrato linguístico. Apresentar número de consultas, número de pares anotados, cobertura, proporção de casos indeterminados e concordância entre avaliadores. Calcular intervalos de confiança por reamostragem ao nível da consulta/perfil de referência, não ao nível de pares tratados como independentes.
 
