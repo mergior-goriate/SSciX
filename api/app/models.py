@@ -56,6 +56,17 @@ class Profile(Base):
         return bool(self.cover)
 
 
+class NeuroMatchFeedback(Base):
+    __tablename__ = "neuromatch_feedback"
+    __table_args__ = (CheckConstraint("feedback IN ('relevant', 'not_relevant')", name="valid_neuromatch_feedback"),)
+
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    candidate_id: Mapped[UUID] = mapped_column(ForeignKey("profiles.user_id", ondelete="CASCADE"), primary_key=True)
+    feedback: Mapped[str] = mapped_column(String(16))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+
+
 class Session(Base):
     __tablename__ = "sessions"
 
