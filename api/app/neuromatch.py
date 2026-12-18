@@ -3,6 +3,7 @@ import unicodedata
 from collections.abc import Iterable
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from pydantic import Field
 from sqlalchemy import String, cast, delete, func, or_, select
 from sqlalchemy.dialects.postgresql import JSONB, insert
 
