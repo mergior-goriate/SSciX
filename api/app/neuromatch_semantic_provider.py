@@ -77,7 +77,7 @@ class LocalMultilingualEncoder:
         result = []
         for vector in vectors:
             values = [float(value) for value in vector]
-            if not values or any(not __import__("math").isfinite(value) for value in values):
+            if not values or any(not isfinite(value) for value in values):
                 raise ValueError("O modelo devolveu um embedding inválido.")
             result.append(values)
         return result
