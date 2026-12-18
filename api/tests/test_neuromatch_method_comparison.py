@@ -5,7 +5,7 @@ from app.neuromatch_evaluation import compare_methods
 
 def test_compare_methods_uses_identical_cases_and_returns_metrics_per_method():
     cases = [
-        {"case_id": "q1", "relevant": ["a"], "ranked": ["a", "b"]},
+        {"case_id": "q1", "relevant": ["a"], "ranked": ["b", "a"]},
         {"case_id": "q2", "relevant": ["c"], "ranked": ["d", "c"]},
     ]
     semantic = [
@@ -17,7 +17,7 @@ def test_compare_methods_uses_identical_cases_and_returns_metrics_per_method():
 
     assert result["lexical"]["queries"] == 2
     assert result["semantic"]["queries"] == 2
-    assert result["lexical"]["mrr"] == 0.75
+    assert result["lexical"]["mrr"] == 0.5
     assert result["semantic"]["mrr"] == 0.75
     assert result["semantic"]["ndcg_at_k"] > result["lexical"]["ndcg_at_k"]
 
