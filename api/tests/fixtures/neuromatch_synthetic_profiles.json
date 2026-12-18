@@ -1,0 +1,206 @@
+{
+  "description": "Perfis e vectores inteiramente sintéticos; vectores didácticos, não produzidos por um modelo de embeddings.",
+  "version": "1.0.0",
+  "warning": "Smoke test técnico. Não representa desempenho real do modelo multilingue nem evidência científica.",
+  "queries": [
+    {
+      "case_id": "pt-en-001",
+      "query": {
+        "slug": "q-pt-1",
+        "specialization": "epidemiologia",
+        "interests": "modelação de epidemias",
+        "keywords": [
+          "epidemiologia",
+          "modelos matemáticos",
+          "saúde pública"
+        ],
+        "embedding": [
+          1,
+          0,
+          0
+        ]
+      },
+      "candidates": [
+        {
+          "slug": "c-en-1",
+          "specialization": "epidemiology",
+          "interests": "infectious disease modelling",
+          "keywords": [
+            "epidemiology",
+            "mathematical models",
+            "public health"
+          ],
+          "embedding": [
+            0.98,
+            0.1,
+            0
+          ]
+        },
+        {
+          "slug": "c-pt-2",
+          "specialization": "botânica",
+          "interests": "conservação vegetal",
+          "keywords": [
+            "biodiversidade",
+            "plantas"
+          ],
+          "embedding": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "slug": "c-en-3",
+          "specialization": "biostatistics",
+          "interests": "statistical learning",
+          "keywords": [
+            "statistics",
+            "machine learning"
+          ],
+          "embedding": [
+            0.45,
+            0.8,
+            0
+          ]
+        }
+      ],
+      "relevant": [
+        "c-en-1"
+      ]
+    },
+    {
+      "case_id": "en-pt-002",
+      "query": {
+        "slug": "q-en-2",
+        "specialization": "marine ecology",
+        "interests": "coastal biodiversity",
+        "keywords": [
+          "marine ecology",
+          "conservation",
+          "coral reefs"
+        ],
+        "embedding": [
+          0,
+          1,
+          0
+        ]
+      },
+      "candidates": [
+        {
+          "slug": "c-pt-4",
+          "specialization": "terrestrial ecosystems",
+          "interests": "forest restoration",
+          "keywords": [
+            "ecologia marinha",
+            "conservação",
+            "recifes de coral"
+          ],
+          "embedding": [
+            0.05,
+            0.98,
+            0
+          ]
+        },
+        {
+          "slug": "c-en-5",
+          "specialization": "terrestrial ecology",
+          "interests": "diversidade costeira",
+          "keywords": [
+            "ecologia marinha",
+            "conservação",
+            "recifes costeiros"
+          ],
+          "embedding": [
+            0,
+            0.3,
+            0.9
+          ]
+        },
+        {
+          "slug": "c-pt-6",
+          "specialization": "química analítica",
+          "interests": "contaminação da água",
+          "keywords": [
+            "química",
+            "análise da água"
+          ],
+          "embedding": [
+            0.2,
+            0.2,
+            0.8
+          ]
+        }
+      ],
+      "relevant": [
+        "c-pt-4"
+      ]
+    },
+    {
+      "case_id": "pt-pt-003",
+      "query": {
+        "slug": "q-pt-3",
+        "specialization": "ciência dos solos",
+        "interests": "fertilidade agrícola",
+        "keywords": [
+          "solos",
+          "fertilidade",
+          "agricultura"
+        ],
+        "embedding": [
+          0,
+          0,
+          1
+        ]
+      },
+      "candidates": [
+        {
+          "slug": "c-pt-7",
+          "specialization": "pedologia",
+          "interests": "fertilidade do solo",
+          "keywords": [
+            "solos",
+            "fertilidade",
+            "agricultura"
+          ],
+          "embedding": [
+            0,
+            0,
+            0.96
+          ]
+        },
+        {
+          "slug": "c-en-8",
+          "specialization": "plant physiology",
+          "interests": "crop genetics",
+          "keywords": [
+            "plants",
+            "genetics"
+          ],
+          "embedding": [
+            0.6,
+            0,
+            0.4
+          ]
+        },
+        {
+          "slug": "c-pt-9",
+          "specialization": "geologia",
+          "interests": "tectónica",
+          "keywords": [
+            "rochas",
+            "tectónica"
+          ],
+          "embedding": [
+            0.8,
+            0,
+            0
+          ]
+        }
+      ],
+      "relevant": [
+        "c-pt-7"
+      ]
+    }
+  ]
+}
