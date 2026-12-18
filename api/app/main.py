@@ -3,7 +3,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
 
-from . import academic, admin, analytics, auth, blog, commerce, messages, network, profiles
+from . import academic, admin, analytics, auth, blog, commerce, messages, network, neuromatch, profiles
 
 app = FastAPI(title="SSciX API", version="0.1.0", docs_url="/api/v1/docs",
               openapi_url="/api/v1/openapi.json", redoc_url=None)
@@ -47,6 +47,7 @@ def session_status():
 
 
 members.include_router(profiles.router)
+members.include_router(neuromatch.router)
 members.include_router(network.router)
 members.include_router(academic.router)
 members.include_router(commerce.members)
