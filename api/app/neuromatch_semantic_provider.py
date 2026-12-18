@@ -4,6 +4,7 @@ No model is loaded at import time. The encoder only accepts explicit consent
 and uses public profile fields; biography, messages and activity are excluded.
 """
 from collections.abc import Sequence
+from math import isfinite
 from typing import Any
 
 MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
@@ -41,6 +42,10 @@ class LocalMultilingualEncoder:
         return self._model
 
     def encode_profile(self, profile: Any, *, consented: bool = False) -> list[float]:
+        if getattr(profile, "is_public", False) is not True:
+            raise PermissionError("Só é permitido gerar embeddings de perfis públicos.")
+        if getattr(profile, "moderation_hidden", False) is True:
+            raise PermissionError("Perfis ocultados pela moderação não podem ser indexados.")
         if consented is not True:
             raise PermissionError("É necessário consentimento explícito para gerar embeddings.")
         text = public_profile_text(profile)
@@ -53,7 +58,7 @@ class LocalMultilingualEncoder:
             show_progress_bar=False,
         )
         values = [float(value) for value in vector]
-        if not values or any(not __import__("math").isfinite(value) for value in values):
+        if not values or any(not isfinite(value) for value in values):
             raise ValueError("O modelo devolveu um embedding inválido.")
         return values
 
