@@ -41,6 +41,8 @@ def test_encoder_requires_explicit_consent_before_model_use():
         specialization="Ecologia",
         interests="Biodiversidade",
         keywords=["conservação"],
+        is_public=True,
+        moderation_hidden=False,
     )
     with pytest.raises(PermissionError):
         encoder.encode_profile(profile)
@@ -54,6 +56,8 @@ def test_encoder_generates_normalized_vector_after_consent():
         specialization="Marine ecology",
         interests="Coastal conservation",
         keywords=["biodiversity"],
+        is_public=True,
+        moderation_hidden=False,
     )
     assert encoder.encode_profile(profile, consented=True) == [0.6, 0.8]
     value, options = model.calls[0]
@@ -74,9 +78,22 @@ def test_encoder_supports_batch_and_requires_consent():
 
 def test_empty_profile_is_rejected():
     encoder = LocalMultilingualEncoder(FakeModel())
-    with pytest.raises(ValueError, match="campos públicos"):
-        encoder.encode_profile(SimpleNamespace())
+    with pytest.raises(PermissionError, match="perfis públicos"):
+        encoder.encode_profile(SimpleNamespace(is_public=False))
 
 
 def test_model_identifier_is_fixed_and_multilingual():
     assert MODEL_NAME == "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+
+
+def test_hidden_profile_is_rejected_even_with_consent():
+    encoder = LocalMultilingualEncoder(FakeModel())
+    profile = SimpleNamespace(
+        is_public=True,
+        moderation_hidden=True,
+        specialization="Ecologia",
+        interests="Conservação",
+        keywords=["biodiversidade"],
+    )
+    with pytest.raises(PermissionError, match="moderação"):
+        encoder.encode_profile(profile, consented=True)
