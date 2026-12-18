@@ -36,7 +36,7 @@ def test_rerank_with_embeddings_orders_candidates_and_does_not_return_vectors():
     result = rerank_with_embeddings(
         [1, 0],
         [
-            {"slug": "lexical", "lexical_score": 1.0, "embedding": [0, 1]},
+            {"slug": "lexical", "lexical_score": 0.8, "embedding": [0, 1]},
             {"slug": "semantic", "lexical_score": 0.2, "embedding": [1, 0]},
         ],
         lexical_weight=0.4,
