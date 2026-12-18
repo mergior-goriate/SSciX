@@ -54,3 +54,54 @@ def evaluate_rankings(
         "mrr": round(totals["mrr"] / count, 6),
         "ndcg_at_k": round(totals["ndcg"] / count, 6),
     }
+
+
+def compare_methods(
+    method_cases: Mapping[str, Sequence[Mapping[str, Any]]],
+    *,
+    k: int = 10,
+) -> dict[str, dict[str, float | int]]:
+    """Evaluate ranking methods against identical cases and ground truth.
+
+    Each case must include a stable, non-empty case_id in addition to
+    relevant and ranked. Case order and relevance judgements are checked
+    before metrics are computed.
+    """
+    if not isinstance(method_cases, Mapping) or not method_cases:
+        raise ValueError("at least one method is required")
+
+    baseline_ids: list[str] | None = None
+    baseline_truth: list[frozenset[str]] | None = None
+    results: dict[str, dict[str, float | int]] = {}
+
+    for method, cases in method_cases.items():
+        if not isinstance(method, str) or not method.strip():
+            raise ValueError("method names must be non-empty strings")
+        if isinstance(cases, (str, bytes)) or not isinstance(cases, Sequence) or not cases:
+            raise ValueError(f"method {method!r} must contain an ordered non-empty case sequence")
+
+        case_ids: list[str] = []
+        ground_truth: list[frozenset[str]] = []
+        for index, case in enumerate(cases):
+            if not isinstance(case, Mapping):
+                raise ValueError(f"method {method!r} case {index} must be a mapping")
+            case_id = case.get("case_id")
+            if not isinstance(case_id, str) or not case_id.strip():
+                raise ValueError(f"method {method!r} case {index} needs a non-empty case_id")
+            relevant = case.get("relevant")
+            if isinstance(relevant, (str, bytes)) or not isinstance(relevant, Iterable):
+                raise ValueError(f"method {method!r} case {index} relevant must be a collection")
+            case_ids.append(case_id)
+            ground_truth.append(frozenset(item for item in relevant if isinstance(item, str) and item))
+
+        if len(set(case_ids)) != len(case_ids):
+            raise ValueError(f"method {method!r} contains duplicate case_id values")
+        if baseline_ids is None:
+            baseline_ids, baseline_truth = case_ids, ground_truth
+        elif case_ids != baseline_ids or ground_truth != baseline_truth:
+            raise ValueError("all methods must use identical case order and relevance judgements")
+
+        results[method] = evaluate_rankings(cases, k=k)
+
+    return results
+
