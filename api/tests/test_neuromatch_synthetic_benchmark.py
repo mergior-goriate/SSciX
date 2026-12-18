@@ -57,7 +57,7 @@ def _ranked_cases(dataset, method):
 def test_synthetic_multilingual_benchmark_runs_all_three_methods():
     dataset = json.loads(FIXTURE.read_text(encoding="utf-8"))
     assert dataset["version"] == "1.0.0"
-    assert "não representa desempenho real" in dataset["warning"]
+    assert "não representa desempenho real" in dataset["warning"].casefold()
 
     results = compare_methods(
         {
