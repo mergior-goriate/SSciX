@@ -2,13 +2,14 @@ import re
 import unicodedata
 from collections.abc import Iterable
 
-from fastapi import APIRouter, HTTPException, Query, Request
-from sqlalchemy import String, cast, or_, select
-from sqlalchemy.dialects.postgresql import JSONB
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from sqlalchemy import String, cast, delete, func, or_, select
+from sqlalchemy.dialects.postgresql import JSONB, insert
 
 from .auth import DB, Member
-from .models import Profile, User
-from .security import limit
+from .models import NeuroMatchFeedback, Profile, User
+from .schemas import Input, Slug
+from .security import limit, require_origin
 
 router = APIRouter(prefix="/intelligence/neuromatch", tags=["SSciX Intelligence"])
 
@@ -121,3 +122,46 @@ def recommendations(
 
     ranked.sort(key=lambda item: (-item["score"], item["name"].casefold(), item["slug"]))
     return ranked[:limit_count]
+
+
+class NeuroMatchFeedbackInput(Input):
+    slug: Slug
+    feedback: str = Field(pattern=r"^(relevant|not_relevant)$")
+
+
+@router.post("/feedback", status_code=204, dependencies=[Depends(require_origin)])
+def submit_feedback(data: NeuroMatchFeedbackInput, db: DB, user: Member, request: Request):
+    limit(request, "neuromatch-feedback", 30, str(user.id))
+    candidate = db.scalar(
+        select(Profile)
+        .join(User, User.id == Profile.user_id)
+        .where(
+            Profile.slug == data.slug,
+            Profile.is_public.is_(True),
+            Profile.moderation_hidden.is_(False),
+            User.deactivated_at.is_(None),
+            User.suspended.is_(False),
+            Profile.user_id != user.id,
+        )
+    )
+    if candidate is None:
+        raise HTTPException(404, "Perfil público indisponível.")
+    statement = insert(NeuroMatchFeedback).values(
+        user_id=user.id, candidate_id=candidate.user_id, feedback=data.feedback
+    ).on_conflict_do_update(
+        index_elements=[NeuroMatchFeedback.user_id, NeuroMatchFeedback.candidate_id],
+        set_={"feedback": data.feedback, "updated_at": func.now()},
+    )
+    db.execute(statement)
+    db.commit()
+
+
+@router.delete("/feedback/{slug}", status_code=204, dependencies=[Depends(require_origin)])
+def delete_feedback(slug: Slug, db: DB, user: Member, request: Request):
+    limit(request, "neuromatch-feedback", 30, str(user.id))
+    candidate_id = select(Profile.user_id).where(Profile.slug == slug).scalar_subquery()
+    db.execute(delete(NeuroMatchFeedback).where(
+        NeuroMatchFeedback.user_id == user.id,
+        NeuroMatchFeedback.candidate_id == candidate_id,
+    ))
+    db.commit()
