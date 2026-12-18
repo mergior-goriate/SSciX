@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bookmark, BriefcaseBusiness, CircleHelp, History, Home, Shield, LogOut, Menu, MessageSquare, Settings, UserRound, UsersRound } from "lucide-react";
+import { Bookmark, BrainCircuit, BriefcaseBusiness, CircleHelp, History, Home, Shield, LogOut, Menu, MessageSquare, Settings, UserRound, UsersRound } from "lucide-react";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { api, message } from "./api-client";
 import NotificationPopover from "./notificacoes/notification-popover";
@@ -11,6 +11,7 @@ const links = [
   ["/rede", "Início", Home],
   ["/mensagens", "Mensagens", MessageSquare],
   ["/pessoas", "Networking", UsersRound],
+  ["/intelligence", "Inteligência científica", BrainCircuit],
 ] as const;
 
 export default function Navigation() {
