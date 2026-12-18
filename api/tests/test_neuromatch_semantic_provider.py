@@ -78,8 +78,15 @@ def test_encoder_supports_batch_and_requires_consent():
 
 def test_empty_profile_is_rejected():
     encoder = LocalMultilingualEncoder(FakeModel())
-    with pytest.raises(PermissionError, match="perfis públicos"):
-        encoder.encode_profile(SimpleNamespace(is_public=False))
+    profile = SimpleNamespace(
+        is_public=True,
+        moderation_hidden=False,
+        specialization="",
+        interests="",
+        keywords=[],
+    )
+    with pytest.raises(ValueError, match="campos públicos"):
+        encoder.encode_profile(profile, consented=True)
 
 
 def test_model_identifier_is_fixed_and_multilingual():
