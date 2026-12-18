@@ -89,8 +89,8 @@
       "candidates": [
         {
           "slug": "c-pt-4",
-          "specialization": "ecologia marinha",
-          "interests": "biodiversidade costeira",
+          "specialization": "terrestrial ecosystems",
+          "interests": "forest restoration",
           "keywords": [
             "ecologia marinha",
             "conservação",
@@ -105,10 +105,11 @@
         {
           "slug": "c-en-5",
           "specialization": "terrestrial ecology",
-          "interests": "forest restoration",
+          "interests": "diversidade costeira",
           "keywords": [
-            "forests",
-            "restoration"
+            "ecologia marinha",
+            "conservação",
+            "recifes costeiros"
           ],
           "embedding": [
             0,
