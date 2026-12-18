@@ -1049,3 +1049,26 @@ body:has(.account-split) .site-footer { margin-top: 0; }
 @media (max-width: 560px) {
   .people-card-search { grid-template-columns: minmax(0, 1fr); }
 }
+
+
+/* SSciX Intelligence — recomendações NeuroMatch */
+.neuromatch-content { display: grid; gap: 1rem; margin-top: 1rem; }
+.neuromatch-intro { padding: clamp(17px, 3vw, 28px); }
+.neuromatch-intro p { max-width: 70ch; color: var(--muted); margin-bottom: 0; }
+.neuromatch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: .85rem; }
+.neuromatch-card { display: flex; flex-direction: column; gap: .8rem; min-width: 0; }
+.neuromatch-identity { display: flex; align-items: center; gap: .8rem; min-width: 0; }
+.neuromatch-identity > div { min-width: 0; }
+.neuromatch-identity strong { display: block; overflow-wrap: anywhere; }
+.neuromatch-identity p { margin: .15rem 0 0; color: var(--muted); font-size: .88rem; }
+.neuromatch-score { display: flex; justify-content: space-between; align-items: center; gap: .8rem; font-size: .88rem; }
+.neuromatch-score strong { color: var(--brand); font-variant-numeric: tabular-nums; }
+.neuromatch-meter { height: 7px; border-radius: 99px; overflow: hidden; background: var(--brand-wash); }
+.neuromatch-meter span { display: block; height: 100%; border-radius: inherit; background: var(--brand-fill); }
+.neuromatch-topics { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: 0; list-style: none; }
+.neuromatch-topics li { border-radius: 99px; padding: .25rem .6rem; background: var(--brand-wash); color: var(--ink); font-size: .78rem; }
+.neuromatch-reasons { margin: 0; padding-left: 1.1rem; color: var(--muted); font-size: .87rem; }
+.neuromatch-card .primary { margin-top: auto; }
+@media (max-width: 560px) {
+  .neuromatch-grid { grid-template-columns: minmax(0, 1fr); }
+}
