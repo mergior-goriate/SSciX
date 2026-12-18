@@ -24,8 +24,8 @@ def test_neuromatch_recommends_only_public_profiles_with_explanations(app_config
                        keywords=["biodiversidade marinha", "ecologia"], specialization="Ecologia marinha",
                        interests="conservação costeira", is_public=False))
         db.add(Profile(user_id=ids[1], slug=slugs[1], name="Investigadora compatível",
-                       keywords=["biodiversidade marinha", "ecologia"], specialization="Ecologia marinha",
-                       interests="conservação costeira", is_public=True))
+                       keywords=["biodiversidade marinha", "ecologia"], specialization="Oceanografia",
+                       interests="modelação climática", is_public=True))
         db.add(Profile(user_id=ids[2], slug=slugs[2], name="Perfil privado",
                        keywords=["biodiversidade marinha"], specialization="Ecologia marinha",
                        interests="conservação costeira", is_public=False))
@@ -39,11 +39,14 @@ def test_neuromatch_recommends_only_public_profiles_with_explanations(app_config
                 assert client.post(f"{ROOT}/auth/login", json={
                     "email": f"{slug}@example.com", "password": password,
                 }).status_code == 204
-            response = client.get(f"{ROOT}/intelligence/neuromatch/recommendations")
+            endpoint = f"{ROOT}/intelligence/neuromatch/recommendations"
+            with TestClient(app, base_url=origin) as anonymous:
+                assert anonymous.get(endpoint).status_code == 401
+            response = client.get(endpoint)
             assert response.status_code == 200, response.text
             matches = response.json()
             assert [item["slug"] for item in matches] == [slugs[1]]
-            assert matches[0]["score"] == 100.0
+            assert matches[0]["score"] == 55.0
             assert "biodiversidade" in matches[0]["matched_topics"]
             assert matches[0]["reasons"]
             assert client.get(f"{ROOT}/intelligence/neuromatch/recommendations?limit=0").status_code == 422
