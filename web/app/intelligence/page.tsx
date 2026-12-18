@@ -1,6 +1,7 @@
 import { BrainCircuit, Lightbulb, UsersRound } from "lucide-react";
 import Link from "next/link";
 import Avatar from "../avatar";
+import NeuroMatchFeedback from "./neuromatch-feedback";
 import { fetchMemberApi } from "../../member-api";
 
 export const metadata = { title: "Inteligência científica | SSciX" };
@@ -86,6 +87,7 @@ export default async function IntelligencePage() {
                     {item.reasons.map((reason) => <li key={reason}>{reason}</li>)}
                   </ul>
                   <Link className="primary" href={`/u/${item.slug}`}>Ver perfil</Link>
+                  <NeuroMatchFeedback slug={item.slug} />
                 </article>
               ))}
             </div>
